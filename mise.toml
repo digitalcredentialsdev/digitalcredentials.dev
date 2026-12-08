@@ -1,6 +1,52 @@
+min_version = "2024.9.0"
+
 [tools]
-node = "20"
-"npm:docusaurus" = "latest"
+node = "22"
+"npm:cspell" = "latest"
 
 [env]
 _.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks.setup]
+description = "Bootstrap: install tools and dependencies"
+run = "npm ci"
+sources = ["package.json", "package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks.start]
+description = "Start the local dev server (http://localhost:3000)"
+depends = ["setup"]
+run = "npm start"
+
+[tasks.build]
+description = "Build the static site into build/ (catches broken links)"
+depends = ["setup"]
+run = "npm run build"
+
+[tasks.serve]
+description = "Serve the production build locally"
+depends = ["build"]
+run = "npm run serve"
+
+[tasks.lint]
+description = "Lint Markdown and MDX content with ESLint"
+depends = ["setup"]
+run = "npm run lint"
+
+[tasks.spell]
+description = "Spell-check docs with cspell"
+run = "cspell --no-progress --config cspell.json 'docs/**/*.{md,mdx}'"
+
+[tasks.clear]
+description = "Clear the Docusaurus cache and generated assets"
+depends = ["setup"]
+run = "npm run clear"
+
+[tasks.headings]
+description = "Write explicit heading IDs into docs"
+depends = ["setup"]
+run = "npm run write-heading-ids"
+
+[tasks.check]
+description = "Run all checks (lint, spell, build)"
+depends = ["lint", "spell", "build"]

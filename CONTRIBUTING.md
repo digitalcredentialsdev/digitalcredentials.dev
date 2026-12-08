@@ -12,16 +12,19 @@ For larger changes or new pages, please open an issue first so we can agree on t
 
 ## Local setup
 
-Requires Node.js 20 or later.
+Tooling is managed with [mise](https://mise.jdx.dev/); [install it](https://mise.jdx.dev/getting-started.html) first.
 
 ```bash
 git clone https://github.com/digitalcredentialsdev/digitalcredentials.dev.git
 cd digitalcredentials.dev
-npm install
-npm start
+mise trust
+mise install
+mise run start
 ```
 
-The site is served at http://localhost:3000 and reloads as you edit files in `docs/`.
+The site is served at http://localhost:3000 and reloads as you edit files in `docs/`. Run `mise tasks` to see all available tasks.
+
+Prefer not to use mise? Install the Node.js version in [.node-version](.node-version) and use `npm ci` and `npm start`.
 
 ## Making changes
 
@@ -29,8 +32,9 @@ The site is served at http://localhost:3000 and reloads as you edit files in `do
 2. Make your changes. Content lives in [docs/](docs/) as Markdown/MDX.
 3. Check your work:
    ```bash
-   npm run lint     # Markdown/MDX lint
-   npm run build    # catches broken links and build errors
+   mise run lint    # Markdown/MDX lint
+   mise run spell   # spell check
+   mise run build   # catches broken links and build errors
    ```
 4. Open a pull request against `main` and fill in the [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
 

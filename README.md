@@ -12,24 +12,35 @@ The site is built with [Docusaurus](https://docusaurus.io/).
 
 ## Getting started
 
-Requirements: Node.js 20 or later (see [.node-version](.node-version); [mise](https://mise.jdx.dev/) users can run `mise install`).
+Tooling is managed with [mise](https://mise.jdx.dev/) (see [mise.toml](mise.toml)), which installs the pinned Node.js version and runs the project tasks.
 
 ```bash
-npm install
-npm start
+mise trust     # first time only
+mise install   # install Node.js and tools
+mise run start # installs dependencies, then starts the dev server
 ```
 
-`npm start` runs a local development server at http://localhost:3000 with live reload.
+`mise run start` runs a local development server at http://localhost:3000 with live reload.
 
-## Commands
+Without mise: install the Node.js version in [.node-version](.node-version), then run `npm ci && npm start`.
 
-| Command         | Description                                          |
-| --------------- | ---------------------------------------------------- |
-| `npm start`     | Start the local development server                   |
-| `npm run build` | Build the static site into `build/`                  |
-| `npm run serve` | Serve the production build locally                   |
-| `npm run lint`  | Lint Markdown and MDX content with ESLint            |
-| `npm run clear` | Clear the Docusaurus cache and generated assets      |
+## Tasks
+
+Run `mise tasks` to list them, and `mise run <task>` to run one.
+
+| Task                  | Description                                          |
+| --------------------- | ---------------------------------------------------- |
+| `mise run setup`      | Install npm dependencies (`npm ci`)                  |
+| `mise run start`      | Start the local development server                   |
+| `mise run build`      | Build the static site into `build/`                  |
+| `mise run serve`      | Serve the production build locally                   |
+| `mise run lint`       | Lint Markdown and MDX content with ESLint            |
+| `mise run spell`      | Spell-check docs with cspell                         |
+| `mise run check`      | Run lint, spell-check and build                      |
+| `mise run clear`      | Clear the Docusaurus cache and generated assets      |
+| `mise run headings`   | Write explicit heading IDs into docs                 |
+
+Tasks that need dependencies run `setup` automatically. The equivalent `npm run` scripts in [package.json](package.json) still work.
 
 ## Repository layout
 
