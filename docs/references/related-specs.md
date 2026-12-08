@@ -26,3 +26,4 @@ The ISO 18013-7 specification can be confusing as it defines its own presentatio
 
 - [SD-JWT VC](http://ietf.org/archive/id/draft-ietf-oauth-sd-jwt-vc-10.html) (IETF Draft)
 - [ISO/IEC 18013-5:2021 - Mobile driving licence (mDL) application (mdoc)](https://www.iso.org/standard/69084.html) (requires purchase)
+- [VCDM 2.0](https://www.w3.org/TR/vc-data-model-2.0/)
