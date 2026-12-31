@@ -13,3 +13,4 @@ sidebar_position: 2
 
 - [OWF Verifier (App)](https://github.com/openwallet-foundation-labs/identity-credential/tree/main/appverifier)
 - [OpenCred (Web)](https://github.com/stateofca/opencred)
+- [ZeroProofly (.NET)](https://github.com/magna-nz/zeroproofly)
